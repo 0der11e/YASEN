@@ -1,0 +1,42 @@
+{
+  "name": "yasny-language",
+  "displayName": "Ясень — русский язык программирования",
+  "description": "Подсветка, подсказки и шаблоны для языка Ясень (.yas)",
+  "version": "1.0.0",
+  "publisher": "yasny",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "yasny",
+        "aliases": [
+          "Ясень",
+          "yasny"
+        ],
+        "extensions": [
+          ".yas",
+          ".ясень"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "yasny",
+        "scopeName": "source.yasny",
+        "path": "./syntaxes/yasny.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "yasny",
+        "path": "./snippets/yasny.json"
+      }
+    ]
+  }
+}

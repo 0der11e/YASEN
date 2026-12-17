@@ -1,0 +1,102 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Ясень",
+  "scopeName": "source.yasny",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#booleans" },
+    { "include": "#keywords" },
+    { "include": "#functions" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.yasny",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.yasny",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.yasny",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.yasny",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.yasny",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.yasny",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.yasny",
+          "match": "(?<![А-Яа-яЁёa-zA-Z0-9_])(?:истинно|ложно)(?![А-Яа-яЁёa-zA-Z0-9_])"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.yasny",
+          "match": "(?<![А-Яа-яЁёa-zA-Z0-9_])(?:если|иначе|пока|для|от|до|шаг|функция|вернуть|прервать|продолжить|конец)(?![А-Яа-яЁёa-zA-Z0-9_])"
+        },
+        {
+          "name": "keyword.operator.logical.yasny",
+          "match": "(?<![А-Яа-яЁёa-zA-Z0-9_])(?:и|или|не)(?![А-Яа-яЁёa-zA-Z0-9_])"
+        },
+        {
+          "name": "keyword.other.io.yasny",
+          "match": "(?<![А-Яа-яЁёa-zA-Z0-9_])(?:вывести|печать|ввести)(?![А-Яа-яЁёa-zA-Z0-9_])"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b[A-Za-zА-Яа-яЁё_][A-Za-zА-Яа-яЁё0-9_]*\\s*(?=\\()",
+          "captures": {
+            "0": {
+              "name": "entity.name.function.yasny"
+            }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.yasny",
+          "match": "==|!=|<=|>=|[+\\-*/%=<>]"
+        }
+      ]
+    }
+  }
+}
